@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veysel Görgen | Full-Stack Web & Oyun Geliştirici</title>
+  <meta name="description" content="Veysel Görgen - C#, .NET / ASP.NET Core, React, TypeScript, Vue.js ve Unity oyun geliştirme portfolyosu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- İnteraktif Arka Plan Kanvası -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Üst Navigasyon -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" onclick="closeProjectView()">
+        <span class="brand-dot"></span>
+        <span>VG<span class="accent">.dev</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects" onclick="closeProjectView()">Projeler</a>
+        <a href="#experience" onclick="closeProjectView()">Deneyim</a>
+        <a href="#skills" onclick="closeProjectView()">Yetenekler</a>
+        <a href="#contact" onclick="closeProjectView()" class="nav-cta">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ANA GÖRÜNÜM (Anasayfa + Projeler + Deneyim) -->
+  <main id="home-view">
+    <!-- Hero Bölümü -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-pill">
+            <span class="pulse-dot"></span>
+            İstanbul, Türkiye · Bilgisayar Mühendisi
+          </div>
+          <h1>
+            Merhaba, ben <span class="gradient-text">Veysel Görgen</span>.
+          </h1>
+          <p class="hero-subtitle">
+            <strong>Full-Stack Web Developer</strong> &amp; <strong>Unity Oyun Geliştirici</strong>.
+            C#, ASP.NET Core, React, TypeScript ve Vue.js ile ölçeklenebilir web sistemleri;
+            Unity ile çok oyunculu ve stratejik oyun deneyimleri inşa ediyorum.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Projeleri İncele</a>
+            <a href="https://github.com/vgorgen" target="_blank" rel="noopener" class="btn btn-secondary">
+              GitHub Profili
+            </a>
+            <a href="https://linkedin.com/in/veysel-gorgen" target="_blank" rel="noopener" class="btn btn-ghost">
+              LinkedIn
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-value">5+</span>
+              <span class="metric-label">Uçtan Uca Proje</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">2 Yıl</span>
+              <span class="metric-label">Unity &amp; C# Deneyimi</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">Finalist</span>
+              <span class="metric-label">Teknofest 2022 (8.287 Takım)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Profil Kartı -->
+        <aside class="profile-glass-card">
+          <div class="card-header-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">veysel.profile.json</span>
+          </div>
+          <pre class="code-preview"><code>{
+  <span class="k">"name"</span>: <span class="s">"Veysel Görgen"</span>,
+  <span class="k">"role"</span>: <span class="s">"Full-Stack &amp; Game Developer"</span>,
+  <span class="k">"education"</span>: {
+    <span class="k">"university"</span>: <span class="s">"Recep Tayyip Erdoğan Üni."</span>,
+    <span class="k">"degree"</span>: <span class="s">"Bilgisayar Mühendisliği"</span>,
+    <span class="k">"gpa"</span>: <span class="n">3.14</span>
+  },
+  <span class="k">"coreStack"</span>: [
+    <span class="s">"ASP.NET Core"</span>, <span class="s">"C#"</span>,
+    <span class="s">"React"</span>, <span class="s">"Vue.js"</span>, <span class="s">"TypeScript"</span>,
+    <span class="s">"PostgreSQL"</span>, <span class="s">"MSSQL"</span>, <span class="s">"Unity"</span>
+  ],
+  <span class="k">"achievement"</span>: <span class="s">"Teknofest 2022 Finalist"</span>
+}</code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. SADECE PROJELER BÖLÜMÜ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">PORTFOLYO &amp; VAKA ANALİZLERİ</span>
+            <h2>Projeler</h2>
+            <p class="section-desc">
+              Detaylı sunumu ve uygulama ekranlarını incelemek için herhangi bir proje kartına tıklayın.
+            </p>
+          </div>
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-btn active" data-filter="all">Tümü (5)</button>
+            <button class="filter-btn" data-filter="fullstack">Full-Stack Web (3)</button>
+            <button class="filter-btn" data-filter="game">Oyun Geliştirme (2)</button>
+          </div>
+        </div>
+
+        <!-- Orta Ölçekli Proje Kartları Izgarası -->
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. FARKLI TASARIMDA: DENEYİM & EĞİTİM BÖLÜMÜ -->
+    <section id="experience" class="section career-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">KARİYER YOLCULUĞU</span>
+            <h2>Deneyim ve Eğitim</h2>
+            <p class="section-desc">
+              Staj süreçleri, akademik eğitim geçmişi ve yarışma derecelerinin kronolojik özeti.
+            </p>
+          </div>
+        </div>
+
+        <div class="career-layout">
+          <!-- Sol Sütun: Kronolojik İş & Staj Zaman Çizelgesi -->
+          <div class="career-column">
+            <h3 class="career-col-title">İş &amp; Staj Deneyimi</h3>
+            <div class="vertical-timeline">
+              <div class="timeline-node">
+                <div class="timeline-marker active-marker"></div>
+                <div class="timeline-card">
+                  <div class="timeline-meta">
+                    <span class="period-pill">2025</span>
+                    <span class="org-sub">Uzun Dönem &amp; Zorunlu Staj</span>
+                  </div>
+                  <h4>Elasoft Yazılım ve Bilişim Sistemleri</h4>
+                  <p class="role-line">Yazılım Geliştirici Stajyeri</p>
+                  <p class="timeline-desc">
+                    Eğitim yazılımlarının geliştirme süreçlerinde aktif görev alındı. .NET teknolojileri,
+                    MSSQL ve PostgreSQL veritabanı yönetimi ile DevOps süreçleri üzerinde uçtan uca yazılım geliştirme pratiği kazanıldı[cite: 3].
+                  </p>
+                  <div class="tag-row">
+                    <span>.NET</span><span>ASP.NET Core</span><span>MSSQL</span><span>PostgreSQL</span><span>DevOps</span>[cite: 3]
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-node">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                  <div class="timeline-meta">
+                    <span class="period-pill">2024</span>
+                    <span class="org-sub">Oyun &amp; Yazılım Stajı</span>
+                  </div>
+                  <h4>New Bilişim Teknoloji</h4>
+                  <p class="role-line">Oyun &amp; Yazılım Geliştirici Stajyeri</p>
+                  <p class="timeline-desc">
+                    Esenyurt, Back to School, Ramboson ve Guard Your Home projelerinde OOP tasarım kalıpları,
+                    çoklu çözünürlüğe uyumlu duyarlı Canvas UI, AdMob, uygulama içi satın alma (IAP) ve çoklu dil (localization) sistemleri geliştirildi[cite: 3].
+                  </p>
+                  <div class="tag-row">
+                    <span>Unity</span><span>C#</span><span>OOP</span><span>AdMob &amp; IAP</span><span>Localization</span>[cite: 3]
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Sütun: Eğitim ve Başarı Blokları -->
+          <div class="career-column">
+            <h3 class="career-col-title">Eğitim ve Başarılar</h3>
+
+            <div class="edu-spotlight-card">
+              <div class="edu-top-row">
+                <span class="period-pill accent-pill">2020 – 2025</span>
+                <span class="gpa-badge">GANO: 3.14 / 4.00</span>
+              </div>
+              <h4>Recep Tayyip Erdoğan Üniversitesi</h4>
+              <p class="role-line">Bilgisayar Mühendisliği (Lisans)</p>
+              <p class="timeline-desc">
+                Lisans eğitimi boyunca yazılım mimarisi, veritabanı sistemleri ve oyun geliştirme alanlarında projeler geliştirildi;
+                bitirme projesi olarak Unity Netcode tabanlı çok oyunculu <strong>FAWE</strong> oyunu üretildi[cite: 3, 5, 8].
+              </p>
+            </div>
+
+            <div class="achievement-banner-card">
+              <div class="edu-top-row">
+                <span class="period-pill gold-pill">2022 · Finalist</span>
+                <span class="org-sub">Ordu · Akıllı Ulaşım</span>
+              </div>
+              <h4>Teknofest 2022 Finalisti</h4>
+              <p class="timeline-desc">
+                Akıllı Ulaşım kategorisinde <strong>8.287 takım</strong> arasından finale kalındı; ayrıca <strong>Sails Out</strong> projesi ile GIST 2024 etkinliğinde yer alındı[cite: 3, 11].
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teknik Yetenekler & Sertifikalar -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">TEKNOLOJİ YIĞINI</span>
+            <h2>Teknik Yetenekler &amp; Sertifikalar</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend Geliştirme</h3>
+            <div class="tag-row">
+              <span>React</span><span>TypeScript</span><span>Vue.js</span><span>HTML5 / CSS3</span><span>TailwindCSS</span><span>Responsive Canvas UI</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>Backend &amp; Veritabanı</h3>
+            <div class="tag-row">
+              <span>C#</span><span>.NET</span><span>ASP.NET Core</span><span>RESTful API</span><span>Entity Framework Core</span><span>MSSQL</span><span>PostgreSQL</span><span>JWT Auth</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>Oyun Geliştirme (Unity)</h3>
+            <div class="tag-row">
+              <span>Unity 2D/3D</span><span>Netcode for GameObjects</span><span>ScriptableObjects</span><span>Oyun İçi AI</span><span>AdMob &amp; IAP</span><span>Localization</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>DevOps &amp; Sertifikalar</h3>
+            <div class="tag-row">
+              <span>Git &amp; GitHub</span><span>Docker</span><span>Clean Architecture</span><span>Güvenli Yazılım Geliştirme</span><span>Siber Güvenlik</span><span>Ağ Temelleri</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-banner">
+          <div>
+            <span class="section-tag">BİRLİKTE ÇALIŞALIM</span>
+            <h2>Yeni Projeler ve İş Fırsatları İçin Ulaşın</h2>
+            <p>Full-Stack Web geliştirme, .NET backend mimarileri veya Unity oyun projeleri için doğrudan iletişime geçebilirsiniz.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:veyselgorgen@hotmail.com" class="btn btn-primary">veyselgorgen@hotmail.com</a>
+            <a href="https://github.com/vgorgen" target="_blank" rel="noopener" class="btn btn-ghost">github.com/vgorgen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROJE DETAY & SUNUM SAYFASI (Karta Tıklanınca Açılır) -->
+  <section id="project-detail-view" class="project-detail hidden" aria-live="polite">
+    <div class="container">
+      <div class="detail-topbar">
+        <button class="btn btn-secondary back-btn" onclick="closeProjectView()">
+          ← Tüm Projelere Dön
+        </button>
+        <div class="detail-nav-arrows">
+          <button id="prev-project-btn" class="btn btn-ghost">‹ Önceki Proje</button>
+          <button id="next-project-btn" class="btn btn-ghost">Sonraki Proje ›</button>
+        </div>
+      </div>
+
+      <div id="project-detail-content"></div>
+    </div>
+  </section>
+
+  <!-- Tam Ekran Görsel/Sunum Büyüteci (Lightbox) -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox(event)">
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" onclick="forceCloseLightbox()">✕</button>
+      <div id="lightbox-body"></div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Veysel Görgen. Tüm hakları saklıdır.</p>
+      <p class="muted">İstanbul, Türkiye · GitHub Pages üzerinde barındırılmaktadır.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
